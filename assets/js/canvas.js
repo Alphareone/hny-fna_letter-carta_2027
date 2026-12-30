@@ -110,7 +110,6 @@ export function createBackgroundEffects(canvas) {
 
     drawConstellations();
 
-    // Estrellas con destellos suaves
     for (const s of stars) {
       const tw = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t * s.speed * 100 + s.phase));
       ctx.beginPath();
@@ -127,10 +126,21 @@ export function createBackgroundEffects(canvas) {
         ctx.beginPath();
         ctx.arc(s.x, s.y, glow, 0, Math.PI * 2);
         ctx.fill();
+
+        if (tw > 0.65) {
+          const arm = s.radius * 3.8 * tw;
+          ctx.strokeStyle = `rgba(255, 248, 225, ${tw * 0.45})`;
+          ctx.lineWidth = 0.7;
+          ctx.beginPath();
+          ctx.moveTo(s.x - arm, s.y);
+          ctx.lineTo(s.x + arm, s.y);
+          ctx.moveTo(s.x, s.y - arm);
+          ctx.lineTo(s.x, s.y + arm);
+          ctx.stroke();
+        }
       }
     }
 
-    // Polvo estelar dorado ascendente
     for (const d of dust) {
       d.x += d.vx;
       d.y += d.vy;
@@ -147,7 +157,6 @@ export function createBackgroundEffects(canvas) {
       ctx.fill();
     }
 
-    // Estrellas fugaces ocasionales
     if (Math.random() < 0.004 && shootingStars.length < 2) {
       spawnShootingStar();
     }
@@ -176,7 +185,6 @@ export function createBackgroundEffects(canvas) {
       ctx.stroke();
     }
 
-    // Fuegos artificiales dorados
     for (let i = fireworks.length - 1; i >= 0; i--) {
       const p = fireworks[i];
       p.x += p.vx;
@@ -189,6 +197,13 @@ export function createBackgroundEffects(canvas) {
         continue;
       }
       ctx.globalAlpha = p.alpha;
+      ctx.strokeStyle = p.color;
+      ctx.lineWidth = p.size * 0.75;
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+      ctx.lineTo(p.x - p.vx * 2.2, p.y - p.vy * 2.2);
+      ctx.stroke();
+
       ctx.fillStyle = p.color;
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
