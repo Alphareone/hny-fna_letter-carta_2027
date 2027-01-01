@@ -66,18 +66,18 @@ FILES = {
   <div class="noise-overlay" aria-hidden="true"></div>
   <canvas id="bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
 
-  <main class="relative z-10 flex-grow flex flex-col items-center justify-center w-full px-3 sm:px-6 py-8 sm:py-12">
+  <main class="relative z-10 flex-grow flex flex-col items-center justify-center w-full px-3 sm:px-6 py-4 sm:py-6">
     <!-- Pantalla 1: Candado -->
     <section id="screen-locked" class="screen-transition flex flex-col items-center text-center max-w-xl w-full mx-auto">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card mb-6">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full glass-card mb-4">
         <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span>
-        <span class="text-xs tracking-[0.22em] uppercase text-champagne/90 font-medium">1 de enero de 2027 · 00:00</span>
+        <span class="text-[11px] tracking-[0.2em] uppercase text-champagne/90 font-medium">1 de enero de 2027 · 00:00</span>
       </div>
 
-      <div class="relative flex items-center justify-center mb-6 sm:mb-8">
-        <div class="orbital-ring absolute w-56 h-56 sm:w-64 sm:h-64 rounded-full border border-dashed border-amber-200/15 pointer-events-none"></div>
-        <div id="golden-burst" class="absolute w-44 h-44 rounded-full bg-gradient-to-r from-amber-200/80 via-yellow-100/60 to-transparent blur-xl opacity-0 pointer-events-none"></div>
-        <svg id="padlock-svg" class="w-48 h-56 sm:w-56 sm:h-64 lock-breathing cursor-default select-none" viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Candado dorado en forma de corazón">
+      <div class="relative flex items-center justify-center mb-4 sm:mb-5">
+        <div class="orbital-ring absolute w-44 h-44 sm:w-52 sm:h-52 rounded-full border border-dashed border-amber-200/15 pointer-events-none"></div>
+        <div id="golden-burst" class="absolute w-36 h-36 rounded-full bg-gradient-to-r from-amber-200/80 via-yellow-100/60 to-transparent blur-xl opacity-0 pointer-events-none"></div>
+        <svg id="padlock-svg" class="w-36 h-44 sm:w-44 sm:h-52 lock-breathing cursor-default select-none" viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Candado dorado en forma de corazón">
           <defs>
             <linearGradient id="goldMetal" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#FFF2CC" />
@@ -98,50 +98,50 @@ FILES = {
         </svg>
       </div>
 
-      <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-gold-gradient leading-tight mb-3">
+      <h1 class="font-serif text-2xl sm:text-3xl font-semibold text-gold-gradient leading-tight mb-2">
         Un mensaje secreto para comenzar el 2027 juntos
       </h1>
-      <p class="text-sm sm:text-base text-champagne/80 font-light max-w-md mb-8">
+      <p class="text-xs sm:text-sm text-champagne/80 font-light max-w-md mb-5">
         Este candado guarda algo muy especial para ti. Se abrirá exactamente con las campanadas de medianoche.
       </p>
 
-      <div id="countdown-container" class="grid grid-cols-4 gap-2.5 sm:gap-4 w-full max-w-md mb-6" aria-live="polite">
-        <div class="glass-card rounded-2xl py-3.5 sm:py-4 px-2 flex flex-col items-center">
-          <span id="days" class="text-2xl sm:text-4xl font-semibold text-amber-50 tabular-nums">00</span>
-          <span class="text-[10px] sm:text-xs uppercase tracking-widest text-champagne/70 mt-1">Días</span>
+      <div id="countdown-container" class="grid grid-cols-4 gap-2 sm:gap-3.5 w-full max-w-md mb-4" aria-live="polite">
+        <div class="glass-card rounded-2xl py-2.5 sm:py-3 px-2 flex flex-col items-center">
+          <span id="days" class="text-xl sm:text-3xl font-semibold text-amber-50 tabular-nums">00</span>
+          <span class="text-[10px] sm:text-xs uppercase tracking-widest text-champagne/70 mt-0.5">Días</span>
         </div>
-        <div class="glass-card rounded-2xl py-3.5 sm:py-4 px-2 flex flex-col items-center">
-          <span id="hours" class="text-2xl sm:text-4xl font-semibold text-amber-50 tabular-nums">00</span>
-          <span class="text-[10px] sm:text-xs uppercase tracking-widest text-champagne/70 mt-1">Horas</span>
+        <div class="glass-card rounded-2xl py-2.5 sm:py-3 px-2 flex flex-col items-center">
+          <span id="hours" class="text-xl sm:text-3xl font-semibold text-amber-50 tabular-nums">00</span>
+          <span class="text-[10px] sm:text-xs uppercase tracking-widest text-champagne/70 mt-0.5">Horas</span>
         </div>
-        <div class="glass-card rounded-2xl py-3.5 sm:py-4 px-2 flex flex-col items-center">
-          <span id="minutes" class="text-2xl sm:text-4xl font-semibold text-amber-50 tabular-nums">00</span>
-          <span class="text-[10px] sm:text-xs uppercase tracking-widest text-champagne/70 mt-1">Min</span>
+        <div class="glass-card rounded-2xl py-2.5 sm:py-3 px-2 flex flex-col items-center">
+          <span id="minutes" class="text-xl sm:text-3xl font-semibold text-amber-50 tabular-nums">00</span>
+          <span class="text-[10px] sm:text-xs uppercase tracking-widest text-champagne/70 mt-0.5">Min</span>
         </div>
-        <div class="glass-card rounded-2xl py-3.5 sm:py-4 px-2 flex flex-col items-center">
-          <span id="seconds" class="text-2xl sm:text-4xl font-semibold text-amber-200 tabular-nums">00</span>
-          <span class="text-[10px] sm:text-xs uppercase tracking-widest text-champagne/70 mt-1">Seg</span>
+        <div class="glass-card rounded-2xl py-2.5 sm:py-3 px-2 flex flex-col items-center">
+          <span id="seconds" class="text-xl sm:text-3xl font-semibold text-amber-200 tabular-nums">00</span>
+          <span class="text-[10px] sm:text-xs uppercase tracking-widest text-champagne/70 mt-0.5">Seg</span>
         </div>
       </div>
 
-      <div id="open-letter-wrapper" class="hidden opacity-0 transition-opacity duration-700 mt-2">
-        <button id="btn-open-letter" class="btn-shimmer inline-flex items-center gap-3 px-8 py-3.5 rounded-full bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-300 text-midnight font-semibold text-base shadow-[0_0_30px_rgba(212,175,55,0.5)] hover:scale-[1.03] active:scale-95 transition-all cursor-pointer">
+      <div id="open-letter-wrapper" class="hidden opacity-0 transition-opacity duration-700 mt-1">
+        <button id="btn-open-letter" class="btn-shimmer inline-flex items-center gap-3 px-7 py-3 rounded-full bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-300 text-midnight font-semibold text-sm sm:text-base shadow-[0_0_30px_rgba(212,175,55,0.5)] hover:scale-[1.03] active:scale-95 transition-all cursor-pointer">
           <span>Abrir mi carta</span>
         </button>
       </div>
     </section>
 
     <!-- Pantalla 2: Pergamino de Fantasía Completo y Responsivo -->
-    <section id="screen-unlocked" class="hidden opacity-0 translate-y-6 screen-transition flex-col items-center text-center max-w-2xl w-full mx-auto">
-      <div class="mb-5 sm:mb-7">
-        <p class="text-[11px] sm:text-xs uppercase tracking-[0.28em] text-roseSoft/90 mb-1.5">Bienvenido el nuevo año</p>
-        <h2 class="font-fantasy text-2xl sm:text-4xl md:text-5xl font-bold text-gold-gradient leading-tight">
+    <section id="screen-unlocked" class="hidden opacity-0 translate-y-6 screen-transition flex-col items-center text-center max-w-3xl w-full mx-auto">
+      <div class="mb-3 sm:mb-4">
+        <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.26em] text-roseSoft/90 mb-1">Bienvenido el nuevo año</p>
+        <h2 class="font-fantasy text-xl sm:text-3xl font-bold text-gold-gradient leading-tight">
           ¡Feliz Año Nuevo 2027!
         </h2>
       </div>
 
       <!-- Pergamino antiguo de fantasía: visible completo y adaptable -->
-      <div id="scroll-stage" class="scroll-stage w-full max-w-[36rem] mx-auto relative">
+      <div id="scroll-stage" class="scroll-stage w-full max-w-[42rem] mx-auto relative">
         <!-- Rodillo superior antiguo -->
         <div class="scroll-roller scroll-roller-top" aria-hidden="true"></div>
 
@@ -160,14 +160,14 @@ FILES = {
               </div>
 
               <div class="relative z-10 parchment-inner">
-                <div class="text-center mb-4 sm:mb-6">
-                  <span class="inline-block text-amber-800/75 text-lg sm:text-xl select-none">❦</span>
-                  <p class="font-parchment italic text-[#6d4f28] text-xs sm:text-sm tracking-[0.18em] uppercase mt-0.5">1 de enero de 2027</p>
+                <div class="text-center mb-2 sm:mb-3">
+                  <span class="inline-block text-amber-800/75 text-base select-none leading-none">❦</span>
+                  <p class="font-parchment italic text-[#6d4f28] text-[11px] sm:text-xs tracking-[0.18em] uppercase mt-0.5">1 de enero de 2027</p>
                 </div>
 
-                <h3 class="font-parchment text-2xl sm:text-[1.75rem] font-bold text-[#3f2610] mb-3 sm:mb-4">Hola, mi vida bella,</h3>
+                <h3 class="font-parchment text-lg sm:text-xl font-bold text-[#3f2610] mb-2">Hola, mi vida bella,</h3>
 
-                <div class="parchment-body font-parchment text-[#3a2512] space-y-3 sm:space-y-4">
+                <div class="parchment-body font-parchment text-[#3a2512] space-y-2 sm:space-y-2.5">
                   <p>
                     Espero de corazón que la esté pasando muy bien; sé que hoy le tocó trabajar y quizás esté algo cansada, pero aun así quiero que sepa cuánto la admiro y lo orgulloso que estoy de usted.
                   </p>
@@ -179,16 +179,16 @@ FILES = {
                   </p>
                 </div>
 
-                <div class="mt-6 sm:mt-8 pt-4 border-t border-[#7a5422]/25 flex items-end justify-between gap-4">
+                <div class="mt-3 sm:mt-4 pt-2.5 border-t border-[#7a5422]/25 flex items-end justify-between gap-4">
                   <!-- Sello de lacre artesanal -->
                   <div class="wax-seal shrink-0" aria-hidden="true">
                     <span>♥</span>
                   </div>
 
-                  <div class="text-right font-parchment italic text-[15px] sm:text-[18px] leading-snug text-[#3f2610]">
+                  <div class="text-right font-parchment italic text-[13px] sm:text-[15px] leading-snug text-[#3f2610]">
                     <p>Con todo mi amor, cariño y afecto,</p>
                     <p>Siempre suyo,</p>
-                    <p class="font-fantasy font-bold text-[#6e3a10] text-lg sm:text-xl mt-1 not-italic tracking-wide">Alfred</p>
+                    <p class="font-fantasy font-bold text-[#6e3a10] text-base sm:text-lg mt-0.5 not-italic tracking-wide">Alfred</p>
                   </div>
                 </div>
               </div>
@@ -200,18 +200,18 @@ FILES = {
         <div class="scroll-roller scroll-roller-bottom" aria-hidden="true"></div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-center gap-3 mt-7">
-        <button id="btn-more-fireworks" class="px-5 py-2.5 rounded-full glass-card text-xs sm:text-sm text-champagne hover:bg-amber-200/10 transition cursor-pointer">
+      <div class="flex flex-wrap items-center justify-center gap-2.5 mt-4 sm:mt-5">
+        <button id="btn-more-fireworks" class="px-4 py-2 rounded-full glass-card text-xs text-champagne hover:bg-amber-200/10 transition cursor-pointer">
           ✨ Más estrellas doradas
         </button>
-        <button id="btn-relock-from-letter" class="px-5 py-2.5 rounded-full border border-white/10 text-xs sm:text-sm text-white/60 hover:text-white/90 hover:bg-white/5 transition cursor-pointer">
+        <button id="btn-relock-from-letter" class="px-4 py-2 rounded-full border border-white/10 text-xs text-white/60 hover:text-white/90 hover:bg-white/5 transition cursor-pointer">
           Volver al candado
         </button>
       </div>
     </section>
   </main>
 
-  <footer class="relative z-10 w-full px-4 py-5 flex items-center justify-center text-[11px] tracking-[0.18em] uppercase text-white/30">
+  <footer class="relative z-10 w-full px-4 py-2.5 flex items-center justify-center text-[10px] tracking-[0.18em] uppercase text-white/30">
     <span>Hecho con amor · 2027</span>
   </footer>
 </body>
@@ -323,9 +323,9 @@ body {
 .scroll-roller {
   position: relative;
   z-index: 4;
-  height: 18px;
-  width: 105%;
-  margin-left: -2.5%;
+  height: 14px;
+  width: 104%;
+  margin-left: -2%;
   border-radius: 9999px;
   background: linear-gradient(
     180deg,
@@ -346,9 +346,9 @@ body {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 16px;
-  height: 26px;
-  border-radius: 5px;
+  width: 13px;
+  height: 21px;
+  border-radius: 4px;
   background: linear-gradient(180deg, #f5d896 0%, #9c6f21 48%, #3c2208 88%, #7d5618 100%);
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.7);
 }
@@ -415,10 +415,10 @@ body {
 /* Doble marco ornamental con esquinas doradas */
 .parchment-frame {
   position: absolute;
-  inset: 12px;
+  inset: 9px;
   border: 1px solid rgba(118, 78, 24, 0.42);
   outline: 1px solid rgba(118, 78, 24, 0.2);
-  outline-offset: -5px;
+  outline-offset: -4px;
   pointer-events: none;
 }
 
@@ -434,25 +434,25 @@ body {
 .corner-br { bottom: -6px; right: -4px; }
 
 .parchment-inner {
-  padding: clamp(1.75rem, 4.5vw, 3rem) clamp(1.5rem, 5vw, 3.25rem);
+  padding: clamp(1.1rem, 2.6vh, 1.85rem) clamp(1.25rem, 4vw, 2.5rem);
 }
 
 .parchment-body {
-  font-size: clamp(1rem, 2.3vw, 1.18rem);
-  line-height: 1.72;
+  font-size: clamp(0.88rem, 1.85vh, 1.04rem);
+  line-height: 1.5;
   font-weight: 500;
 }
 
 /* Sello de lacre carmesí/dorado artesanal */
 .wax-seal {
-  width: 48px;
-  height: 48px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   color: rgba(255, 226, 178, 0.9);
-  font-size: 18px;
+  font-size: 15px;
   background: radial-gradient(circle at 32% 30%, #b8333a 0%, #7d191e 55%, #470a0d 100%);
   box-shadow:
     inset 0 2px 4px rgba(255, 190, 170, 0.35),
