@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Un mensaje secreto que se abre a medianoche de Año Nuevo 2027." />
+  <title>Un Mensaje Secreto para 2027 ❤️</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            parchment: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            fantasy: ['"Cinzel Decorative"', '"Playfair Display"', 'serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+          colors: {
+            champagne: '#F5E1B5',
+            gold: { light: '#FBF0D1', DEFAULT: '#D4AF37', dark: '#9E7D23' },
+            midnight: '#060914',
+            roseSoft: '#E8A4B8',
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script type="module" src="assets/js/main.js" defer></script>
+</head>
+<body class="font-sans antialiased relative flex flex-col justify-between selection:bg-amber-300/30 selection:text-amber-100">
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <canvas id="bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
+
+  <main class="relative z-10 flex-grow flex flex-col items-center justify-center w-full px-3 sm:px-6 py-8 sm:py-12">
+    <!-- Pantalla 1: Candado -->
+    <section id="screen-locked" class="screen-transition flex flex-col items-center text-center max-w-xl w-full mx-auto">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span>
+        <span class="text-xs tracking-[0.22em] uppercase text-champagne/90 font-medium">1 de enero de 2027 · 00:00</span>
+      </div>
+
+      <div class="relative flex items-center justify-center mb-6 sm:mb-8">
+        <div class="orbital-ring absolute w-56 h-56 sm:w-64 sm:h-64 rounded-full border border-dashed border-amber-200/15 pointer-events-none"></div>
+        <div id="golden-burst" class="absolute w-44 h-44 rounded-full bg-gradient-to-r from-amber-200/80 via-yellow-100/60 to-transparent blur-xl opacity-0 pointer-events-none"></div>
+        <svg id="padlock-svg" class="w-48 h-56 sm:w-56 sm:h-64 lock-breathing cursor-default select-none" viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Candado dorado en forma de corazón">
+          <defs>
+            <linearGradient id="goldMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFF2CC" />
+              <stop offset="28%" stop-color="#E5C068" />
+              <stop offset="55%" stop-color="#C4962C" />
+              <stop offset="82%" stop-color="#F2D78E" />
+              <stop offset="100%" stop-color="#8C6715" />
+            </linearGradient>
+          </defs>
+          <g id="lock-shackle">
+            <path d="M64 108 V66 C64 38 136 38 136 66 V108" stroke="url(#goldMetal)" stroke-width="16" stroke-linecap="round" fill="none" />
+          </g>
+          <g id="lock-body">
+            <path d="M100 220 C52 192 26 154 26 118 C26 94 46 80 72 80 C84 80 94 86 100 94 C106 86 116 80 128 80 C154 80 174 94 174 118 C174 154 148 192 100 220 Z" fill="url(#goldMetal)" stroke="#FFF5D6" stroke-opacity="0.55" stroke-width="1.5" />
+            <circle cx="100" cy="136" r="10.5" fill="#1C1406" stroke="#F7E3AA" stroke-width="1.5" />
+            <path d="M94.5 142 L91.5 168 H108.5 L105.5 142 Z" fill="#1C1406" stroke="#F7E3AA" stroke-width="1.3" stroke-linejoin="round" />
+          </g>
+        </svg>
+      </div>
+
+      <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-gold-gradient leading-tight mb-3">
+        Un mensaje secreto para comenzar el 2027 juntos
+      </h1>
+      <p class="text-sm sm:text-base text-champagne/80 font-light max-w-md mb-8">
+        Este candado guarda algo muy especial para ti. Se abrirá exactamente con las campanadas de medianoche.
+      </p>
+
+      <div id="countdown-container" class="grid grid-cols-4 gap-2.5 sm:gap-4 w-full max-w-md mb-6" aria-live="polite">
+        <div class="glass-card rounded-2xl py-3.5 sm:py-4 px-2 flex flex-col items-center">
+          <span id="days" class="text-2xl sm:text-4xl font-semibold text-amber-50 tabular-nums">00</span>
+          <span class="text-[10px] sm:text-xs uppercase tracking-widest text-champagne/70 mt-1">Días</span>
+        </div>
+        <div class="glass-card rounded-2xl py-3.5 sm:py-4 px-2 flex flex-col items-center">
+          <span id="hours" class="text-2xl sm:text-4xl font-semibold text-amber-50 tabular-nums">00</span>
+          <span class="text-[10px] sm:text-xs uppercase tracking-widest text-champagne/70 mt-1">Horas</span>
+        </div>
+        <div class="glass-card rounded-2xl py-3.5 sm:py-4 px-2 flex flex-col items-center">
+          <span id="minutes" class="text-2xl sm:text-4xl font-semibold text-amber-50 tabular-nums">00</span>
+          <span class="text-[10px] sm:text-xs uppercase tracking-widest text-champagne/70 mt-1">Min</span>
+        </div>
+        <div class="glass-card rounded-2xl py-3.5 sm:py-4 px-2 flex flex-col items-center">
+          <span id="seconds" class="text-2xl sm:text-4xl font-semibold text-amber-200 tabular-nums">00</span>
+          <span class="text-[10px] sm:text-xs uppercase tracking-widest text-champagne/70 mt-1">Seg</span>
+        </div>
+      </div>
+
+      <div id="open-letter-wrapper" class="hidden opacity-0 transition-opacity duration-700 mt-2">
+        <button id="btn-open-letter" class="btn-shimmer inline-flex items-center gap-3 px-8 py-3.5 rounded-full bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-300 text-midnight font-semibold text-base shadow-[0_0_30px_rgba(212,175,55,0.5)] hover:scale-[1.03] active:scale-95 transition-all cursor-pointer">
+          <span>Abrir mi carta</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Pantalla 2: Pergamino de Fantasía Completo y Responsivo -->
+    <section id="screen-unlocked" class="hidden opacity-0 translate-y-6 screen-transition flex-col items-center text-center max-w-2xl w-full mx-auto">
+      <div class="mb-5 sm:mb-7">
+        <p class="text-[11px] sm:text-xs uppercase tracking-[0.28em] text-roseSoft/90 mb-1.5">Bienvenido el nuevo año</p>
+        <h2 class="font-fantasy text-2xl sm:text-4xl md:text-5xl font-bold text-gold-gradient leading-tight">
+          ¡Feliz Año Nuevo 2027!
+        </h2>
+      </div>
+
+      <!-- Pergamino antiguo de fantasía: visible completo y adaptable -->
+      <div id="scroll-stage" class="scroll-stage w-full max-w-[36rem] mx-auto relative">
+        <!-- Rodillo superior antiguo -->
+        <div class="scroll-roller scroll-roller-top" aria-hidden="true"></div>
+
+        <!-- Cuerpo desenrollable sin recortes -->
+        <div class="scroll-viewport">
+          <div class="scroll-content">
+            <article id="letter-parchment" class="parchment-paper text-left relative">
+              <!-- Textura SVG de fibras de papel antiguo -->
+              <div class="parchment-grain" aria-hidden="true"></div>
+              <!-- Doble marco ornamental -->
+              <div class="parchment-frame" aria-hidden="true">
+                <span class="corner corner-tl">✦</span>
+                <span class="corner corner-tr">✦</span>
+                <span class="corner corner-bl">✦</span>
+                <span class="corner corner-br">✦</span>
+              </div>
+
+              <div class="relative z-10 parchment-inner">
+                <div class="text-center mb-4 sm:mb-6">
+                  <span class="inline-block text-amber-800/75 text-lg sm:text-xl select-none">❦</span>
+                  <p class="font-parchment italic text-[#6d4f28] text-xs sm:text-sm tracking-[0.18em] uppercase mt-0.5">1 de enero de 2027</p>
+                </div>
+
+                <h3 class="font-parchment text-2xl sm:text-[1.75rem] font-bold text-[#3f2610] mb-3 sm:mb-4">Hola, mi vida bella,</h3>
+
+                <div class="parchment-body font-parchment text-[#3a2512] space-y-3 sm:space-y-4">
+                  <p>
+                    Espero de corazón que la esté pasando muy bien; sé que hoy le tocó trabajar y quizás esté algo cansada, pero aun así quiero que sepa cuánto la admiro y lo orgulloso que estoy de usted.
+                  </p>
+                  <p>
+                    Hoy iniciamos una nueva etapa donde su constancia y dedicación rendirán sus frutos. Valoro inmensamente cómo lucha cada día por su independencia, y juntos decretamos nuestro futuro: son muchas las metas que quiero concretar este año, y la verdad es que deseo cumplir cada una de ellas junto a usted. Seguiremos avanzando con fuerza hasta alcanzar todo lo que anhelamos, dándolo todo por ese hogar propio que construiremos para ambos.
+                  </p>
+                  <p>
+                    Dejemos atrás aquello que nos opaca, porque este año vamos a brillar juntos; y quizás, en un par de años no muy lejanos, podamos celebrarlo en nuestro espacio, rodeados de amigos y seres queridos que sumen y nos impulsen a ser mejores.
+                  </p>
+                </div>
+
+                <div class="mt-6 sm:mt-8 pt-4 border-t border-[#7a5422]/25 flex items-end justify-between gap-4">
+                  <!-- Sello de lacre artesanal -->
+                  <div class="wax-seal shrink-0" aria-hidden="true">
+                    <span>♥</span>
+                  </div>
+
+                  <div class="text-right font-parchment italic text-[15px] sm:text-[18px] leading-snug text-[#3f2610]">
+                    <p>Con todo mi amor, cariño y afecto,</p>
+                    <p>Siempre suyo,</p>
+                    <p class="font-fantasy font-bold text-[#6e3a10] text-lg sm:text-xl mt-1 not-italic tracking-wide">Alfred</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Rodillo inferior antiguo -->
+        <div class="scroll-roller scroll-roller-bottom" aria-hidden="true"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 mt-7">
+        <button id="btn-more-fireworks" class="px-5 py-2.5 rounded-full glass-card text-xs sm:text-sm text-champagne hover:bg-amber-200/10 transition cursor-pointer">
+          ✨ Más estrellas doradas
+        </button>
+        <button id="btn-relock-from-letter" class="px-5 py-2.5 rounded-full border border-white/10 text-xs sm:text-sm text-white/60 hover:text-white/90 hover:bg-white/5 transition cursor-pointer">
+          Volver al candado
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative z-10 w-full px-4 py-5 flex items-center justify-center text-[11px] tracking-[0.18em] uppercase text-white/30">
+    <span>Hecho con amor · 2027</span>
+  </footer>
+</body>
+</html>
